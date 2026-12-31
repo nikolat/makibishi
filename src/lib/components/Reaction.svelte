@@ -32,9 +32,9 @@
 				title={reactionEvent.content}
 			/>{:else}{reactionEvent.content.replace(/^\+$/, '❤').replace(/^-$/, '💔') || '❤'}{/if}
 	</span>{#if profileEvent !== undefined}
-		{@const obj = JSON.parse(profileEvent.content)}
-		{@const npub = nip19.npubEncode(reactionEvent.pubkey)}
-		{@const name = obj.name ?? ''}<a
+		{const obj = $derived(JSON.parse(profileEvent.content))}
+		{const npub = $derived(nip19.npubEncode(reactionEvent.pubkey))}
+		{const name = $derived(obj.name ?? '')}<a
 			class="makibishi-link"
 			href="{urlToLinkEvent}/{npub}"
 			target="_blank"
