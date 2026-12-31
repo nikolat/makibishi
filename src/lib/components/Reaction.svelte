@@ -24,13 +24,14 @@
 	})}
 	data-npub={nip19.npubEncode(reactionEvent.pubkey)}
 	data-created-at={reactionEvent.created_at}
-	><span class="makibishi-content"
-		>{#if isCustomEmoji(reactionEvent)}<img
+>
+	<span class="makibishi-content">
+		{#if isCustomEmoji(reactionEvent)}<img
 				src={reactionEvent.tags.find((tag) => tag[0] === 'emoji')?.at(2)}
 				alt={reactionEvent.content}
 				title={reactionEvent.content}
-			/>{:else}{reactionEvent.content.replace(/^\+$/, '❤').replace(/^-$/, '💔') || '❤'}{/if}</span
-	>{#if profileEvent !== undefined}
+			/>{:else}{reactionEvent.content.replace(/^\+$/, '❤').replace(/^-$/, '💔') || '❤'}{/if}
+	</span>{#if profileEvent !== undefined}
 		{@const obj = JSON.parse(profileEvent.content)}
 		{@const npub = nip19.npubEncode(reactionEvent.pubkey)}
 		{@const name = obj.name ?? ''}<a
@@ -38,13 +39,14 @@
 			href="{urlToLinkEvent}/{npub}"
 			target="_blank"
 			rel="noopener noreferrer"
-			><img
+		>
+			<img
 				class="makibishi-profile-picture"
 				src={URL.canParse(obj.picture) ? obj.picture : getRoboHashURL(reactionEvent.pubkey)}
 				alt="@{name}"
 				title="@{name}"
-			/></a
-		>{#if isAuthor}<button
+			/>
+		</a>{#if isAuthor}<button
 				class="makibishi-delete"
 				title="delete the star"
 				onclick={async () => {
@@ -59,8 +61,8 @@
 					/>
 				</svg>
 			</button>{/if}
-	{/if}</span
->
+	{/if}
+</span>
 
 <style>
 	span.makibishi-reaction a {

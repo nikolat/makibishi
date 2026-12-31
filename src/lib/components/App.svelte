@@ -205,8 +205,10 @@
 			class="makibishi-expand"
 			onclick={() => {
 				isAllowedExpand = true;
-			}}>{reactionValidEvents.length}</button
-		><Reaction
+			}}
+		>
+			{reactionValidEvents.length}
+		</button><Reaction
 			reactionEvent={reactionLast}
 			profileEvent={profiles.get(reactionLast.pubkey)}
 			isAuthor={reactionLast.pubkey === pubkey}
