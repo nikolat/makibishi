@@ -7,7 +7,7 @@
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 
-const IIFE_PROLOGUE = '(function(){"use strict";';
+const IIFE_PROLOGUE = '(function(){';
 
 const filepath = path.resolve(process.argv[2]);
 const dirpath = path.dirname(filepath);
